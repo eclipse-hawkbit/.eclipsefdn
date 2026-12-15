@@ -47,7 +47,12 @@ orgs.newOrg('iot.hawkbit', 'eclipse-hawkbit') {
       homepage: "https://projects.eclipse.org/projects/iot.hawkbit",
       gh_pages_build_type: "workflow",
       environments: [
-        orgs.newEnvironment('github-pages'),
+        orgs.newEnvironment('github-pages') {
+          deployment_branch_policy: "selected",
+          branch_policies+: [
+            "master"
+          ],
+        },
       ],
       topics+: [
         "eclipseiot",
@@ -172,8 +177,10 @@ orgs.newOrg('iot.hawkbit', 'eclipse-hawkbit') {
     orgs.newRepo('hawkbit-website') {
       allow_merge_commit: true,
       allow_update_branch: false,
+      archived: true,
       default_branch: "master",
       delete_branch_on_merge: false,
+      description: "Obsolete - documentation moved to eclipse-hawkbit/hawkbit (docs/), published at https://hawkbit.eclipse.dev",
       web_commit_signoff_required: false,
       workflows+: {
         enabled: false,
