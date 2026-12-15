@@ -48,6 +48,9 @@ orgs.newOrg('iot.hawkbit', 'eclipse-hawkbit') {
       gh_pages_build_type: "workflow",
       environments: [
         orgs.newEnvironment('github-pages'),
+        branch_policies+: [
+          "master"
+        ],
       ],
       topics+: [
         "eclipseiot",
